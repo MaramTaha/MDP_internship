@@ -5,14 +5,14 @@ public class Course {
     private int courseId;
     private int capacity;
     private List <Intern>enrolledInterns = new ArrayList<>();
-    private int enrolledCount ;
-    private boolean isActive ;
+    // private int enrolledCount=0 ;
+    private boolean isActive = true ;
 
     public Course(int courseId, int capacity) {
         this.courseId = courseId;
         this.capacity = capacity;
-        this.enrolledCount = 0;
-        this.isActive = true;
+        //this.enrolledCount = 0;
+        //this.isActive = true;
     }
 
     public int getCourseId() {
@@ -23,16 +23,16 @@ public class Course {
         return capacity;
     }
 
-    public void setCapacity(int newCapacity) {
-        if (newCapacity < enrolledCount) {
-            throw new IllegalArgumentException("newCapacity < enrolled count");
-        }
-        this.capacity = newCapacity;
-        this.enrolledInterns = new ArrayList<>(newCapacity);
-    }
+    // public void setCapacity(int newCapacity) {
+    //     if (newCapacity < enrolledCount) {
+    //         System.out.println("newCapacity < enrolled count");
+    //     }
+    //     this.capacity = newCapacity;
+    //     this.enrolledInterns = new ArrayList<>(newCapacity);
+    // }
 
     public List<Intern> getInterns() {
-        return new ArrayList<>(enrolledInterns);
+        return enrolledInterns;
     }
     
     public boolean interExist(int id) {
@@ -44,28 +44,29 @@ public class Course {
         return false;
     }
     
-    public int addIntern(Intern i) {
-        if (!this.isActive || this.enrolledCount >= this.capacity) {
-            throw new IllegalStateException("Sorry !!!\nCourse is not active or at capacity");
-            
+    public int addIntern(Intern intern) {
+        if (!this.isActive || this.enrolledInterns.size() >= this.capacity) {
+            System.out.println("Sorry !!!\nCourse is not active or at capacity");
+            return -1;
         }
-        if(interExist(i.getID()) || !i.getExist()){  
-            throw new IllegalArgumentException("Sorry !!!\nIntern already exists or does not exist");
+        if(interExist(intern.getID()) ){ //|| !intern.getExist() 
+            System.out.println("Sorry !!!\nIntern already exists or does not exist");
+            return -1;
         }
-        i.courses.add(this);
-        this.enrolledInterns.add(i);
-        this.enrolledCount++;
+        intern.courses.add(this);
+        this.enrolledInterns.add(intern);
         System.out.println("Intern is added successfully to the course");
         return this.capacity;
     }
 
-    public static Course CourseExist(int id ){
+    public static Course gtCourseById(int id ){
         for (Course course : Main.Courses) {
             if (course.getCourseId() == id) {
                 return course;
             }
         }   
-       throw new IllegalArgumentException("Course does not exist");
+       System.out.println("Course does not exist");
+       return null;
     }
     
 }

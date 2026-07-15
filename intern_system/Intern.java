@@ -6,13 +6,13 @@ import java.util.List;
 public class Intern {
     private int ID;
     private String email;
-    private boolean exist;
+    // private boolean exist;
     public List<Course> courses = new ArrayList<>();   
 
     public Intern(int ID, String email) {
         this.ID = ID;
         this.email = email;
-        this.exist = true;
+        // this.exist = true;
     }
 
     public int getID() {
@@ -31,9 +31,9 @@ public class Intern {
         this.email = e;
     }
 
-    public boolean getExist() {
-        return this.exist;
-    }
+    // public boolean getExist() {
+    //     return this.exist;
+    // }
     public static Intern getIntern(int id){
         
             for ( Intern i : Main.interns){
@@ -42,7 +42,8 @@ public class Intern {
                 }
             }
        
-            throw new IllegalArgumentException("Intern does not exist");
+            System.out.println("Intern does not exist");
+            return null;
         
     }
     public void getCourses (){

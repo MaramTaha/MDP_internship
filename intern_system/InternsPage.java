@@ -13,7 +13,7 @@ public class InternsPage {
                 Intern i = Intern.getIntern(id);
                 System.out.println("Enter Course ID");
                 int cid = scn.nextInt();
-                Course c = Course.CourseExist(cid);
+                Course c = Course.gtCourseById(cid);
                 System.out.println(c.addIntern(i));
                 break;
             case 2 :
@@ -25,7 +25,7 @@ public class InternsPage {
             case 3 :
                 break;
             default:
-                throw new AssertionError("Invalid input");
+                System.out.println("Invalid input");
         }
         Main.homePage();
     }

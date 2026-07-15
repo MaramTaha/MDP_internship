@@ -30,7 +30,7 @@ public class CoursePage {
             case 3 :
                 break ;
             default:
-                throw new AssertionError("Invalid input");
+                System.out.println("Invalid input");
         }
         Main.homePage();
     }
